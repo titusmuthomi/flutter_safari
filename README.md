@@ -1,6 +1,8 @@
 # tito_travel
 
-A new Flutter project.
+Flutter 101 project - User Interface. A small travel app listing destinations that can be marked as favorites.
+
+Run with `flutter run`, test with `flutter test`.
 
 ## Getting Started
 
