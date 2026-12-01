@@ -43,8 +43,8 @@ android {
     }
 
     defaultConfig {
-        // Placeholder Application ID; see README "Known limitations" before publishing.
-        applicationId "com.example.tito_travel"
+        // Application ID shared with the iOS and macOS bundle identifiers.
+        applicationId "io.github.titusmuthomi.fluttersafari"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
         minSdkVersion flutter.minSdkVersion

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:tito_travel/data/destinations.dart';
-import 'package:tito_travel/main.dart';
-import 'package:tito_travel/models/destination.dart';
-import 'package:tito_travel/services/favorites_controller.dart';
+import 'package:flutter_safari/data/destinations.dart';
+import 'package:flutter_safari/main.dart';
+import 'package:flutter_safari/models/destination.dart';
+import 'package:flutter_safari/services/favorites_controller.dart';
 
 Future<void> pumpApp(WidgetTester tester) async {
   await tester.pumpWidget(const MyApp());
@@ -102,6 +102,21 @@ void main() {
       await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
       await tester.pumpAndSettle();
       expect(find.text('Kyoto'), findsOneWidget);
+    });
+
+    testWidgets('sort menu reorders the list', (tester) async {
+      await pumpApp(tester);
+      // Default order is A-Z, so Cape Town comes before Kyoto.
+      expect(tester.getTopLeft(find.text('Cape Town')).dy,
+          lessThan(tester.getTopLeft(find.text('Kyoto')).dy));
+
+      await tester.tap(find.byIcon(Icons.sort));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Name Z-A'));
+      await tester.pumpAndSettle();
+      // Z-A: Reykjavik is first, so Kyoto (if built) is below Reykjavik.
+      expect(tester.getTopLeft(find.text('Reykjavik')).dy,
+          lessThan(tester.getTopLeft(find.text('Kyoto')).dy));
     });
 
     testWidgets('favorites only filter', (tester) async {

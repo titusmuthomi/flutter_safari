@@ -5,6 +5,8 @@ import '../models/destination.dart';
 import '../services/favorites_controller.dart';
 import 'detail_screen.dart';
 
+enum SortOrder { nameAsc, nameDesc, budgetLow }
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.title});
 
@@ -21,6 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String _query = '';
   Category? _category; // null means all categories
   bool _favoritesOnly = false;
+  SortOrder _sort = SortOrder.nameAsc;
 
   @override
   void initState() {
@@ -40,7 +43,18 @@ class _HomeScreenState extends State<HomeScreen> {
       if (_category != null && d.category != _category) return false;
       if (_favoritesOnly && !_favorites.isFavorite(d.name)) return false;
       return d.matches(_query);
-    }).toList();
+    }).toList()
+      ..sort((Destination a, Destination b) {
+        switch (_sort) {
+          case SortOrder.nameAsc:
+            return a.name.compareTo(b.name);
+          case SortOrder.nameDesc:
+            return b.name.compareTo(a.name);
+          case SortOrder.budgetLow:
+            final int c = a.budget.length.compareTo(b.budget.length);
+            return c != 0 ? c : a.name.compareTo(b.name);
+        }
+      });
   }
 
   void _open(Destination d) {
@@ -128,6 +142,27 @@ class _HomeScreenState extends State<HomeScreen> {
           appBar: AppBar(
             title: Text(widget.title),
             actions: <Widget>[
+              PopupMenuButton<SortOrder>(
+                tooltip: 'Sort',
+                icon: const Icon(Icons.sort),
+                initialValue: _sort,
+                onSelected: (SortOrder v) => setState(() => _sort = v),
+                itemBuilder: (BuildContext context) =>
+                    const <PopupMenuEntry<SortOrder>>[
+                  PopupMenuItem<SortOrder>(
+                    value: SortOrder.nameAsc,
+                    child: Text('Name A-Z'),
+                  ),
+                  PopupMenuItem<SortOrder>(
+                    value: SortOrder.nameDesc,
+                    child: Text('Name Z-A'),
+                  ),
+                  PopupMenuItem<SortOrder>(
+                    value: SortOrder.budgetLow,
+                    child: Text('Budget: low first'),
+                  ),
+                ],
+              ),
               Center(
                 child: Padding(
                   padding: const EdgeInsets.only(right: 16),

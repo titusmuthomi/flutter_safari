@@ -1,4 +1,4 @@
-# tito_travel
+# flutter_safari
 
 Flutter 101 project - User Interface.
 
@@ -8,6 +8,7 @@ open a detail page and keep a list of favorites that survives app restarts.
 ## Features
 
 - Destination list with cards, category icons and colors
+- Sort menu (name A-Z, Z-A, budget)
 - Live search by name, country or highlight
 - Category filter chips (City, Nature, Culture, Beach) and a "Favorites only" chip
 - Detail screen with description, best season, budget and highlights
@@ -44,7 +45,7 @@ flutter test
 
 - Destination model: search matching and unique Hero tags
 - FavoritesController: toggling and persistence (mocked `shared_preferences`)
-- HomeScreen: initial list, favorite counter, loading saved favorites, search,
+- HomeScreen: initial list, sorting, favorite counter, loading saved favorites, search,
   empty state, category chips and the favorites-only filter
 - DetailScreen: navigation, details, favorite toggle and counter on return
 
@@ -52,10 +53,13 @@ flutter test
 
 - Destinations are a static in-code list; there is no network or database.
 - Destinations use icons and colors instead of photos.
+- Platform folders (Android, iOS, macOS, Linux, Windows, web) use the name
+  `flutter_safari` / "Flutter Safari" and the ID above.
 - Favorites are keyed by destination name, so names must stay unique.
-- Android `applicationId` is still the placeholder `com.example.tito_travel`
-  and release builds are signed with the debug keys. Both need a real package
-  name and keystore owned by the publisher, so they cannot be set here.
+- Release builds are signed with the debug keys (`android/app/build.gradle`).
+  Publishing needs a keystore owned by the publisher, which cannot be created
+  here. The application ID `io.github.titusmuthomi.fluttersafari` is used for
+  Android, iOS and macOS; change it if you publish under another identity.
 - The `TODO` notes in `linux/flutter/CMakeLists.txt` and
   `windows/flutter/CMakeLists.txt` come from the Flutter tool template and
   are left untouched.
