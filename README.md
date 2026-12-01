@@ -38,6 +38,30 @@ flutter run
 flutter test
 ```
 
+## Tests
+
+`flutter test` runs `test/widget_test.dart`:
+
+- Destination model: search matching and unique Hero tags
+- FavoritesController: toggling and persistence (mocked `shared_preferences`)
+- HomeScreen: initial list, favorite counter, loading saved favorites, search,
+  empty state, category chips and the favorites-only filter
+- DetailScreen: navigation, details, favorite toggle and counter on return
+
+## Known limitations
+
+- Destinations are a static in-code list; there is no network or database.
+- Destinations use icons and colors instead of photos.
+- Favorites are keyed by destination name, so names must stay unique.
+- Android `applicationId` is still the placeholder `com.example.tito_travel`
+  and release builds are signed with the debug keys. Both need a real package
+  name and keystore owned by the publisher, so they cannot be set here.
+- The `TODO` notes in `linux/flutter/CMakeLists.txt` and
+  `windows/flutter/CMakeLists.txt` come from the Flutter tool template and
+  are left untouched.
+- The code has been checked by reading only; run `flutter pub get` (which
+  updates `pubspec.lock` for `shared_preferences`) and `flutter test` first.
+
 ## Adding a destination
 
 Append a `Destination` to the list in `lib/data/destinations.dart`. Names must

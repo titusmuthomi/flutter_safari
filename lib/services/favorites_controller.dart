@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Holds the set of favorite destination names and persists it on disk.
+// Favorites are stored as a sorted string list under [storageKey].
 class FavoritesController extends ChangeNotifier {
   static const String storageKey = 'favorites';
 
