@@ -1,6 +1,6 @@
 {
-    "name": "tito_travel",
-    "short_name": "tito_travel",
+    "name": "Flutter Safari",
+    "short_name": "Flutter Safari",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

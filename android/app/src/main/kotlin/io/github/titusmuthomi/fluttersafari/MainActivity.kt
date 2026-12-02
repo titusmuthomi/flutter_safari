@@ -1,4 +1,4 @@
-package com.example.tito_travel
+package io.github.titusmuthomi.fluttersafari
 
 import io.flutter.embedding.android.FlutterActivity
 
